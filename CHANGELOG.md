@@ -1,6 +1,6 @@
 # Changelog — WebSdrCatSync
 
-## Unreleased — public-release preparation
+## 0.3.0 — public-release preparation
 
 - Added the MIT license.
 - Removed generated build output, temporary logs, and pre-Git source snapshots from the project tree.
