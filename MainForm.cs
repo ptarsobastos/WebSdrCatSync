@@ -11,6 +11,7 @@ internal sealed class MainForm : Form
     private const int RigRetryIntervalMilliseconds = 2000;
     private static readonly TimeSpan RigConnectionGrace = TimeSpan.FromSeconds(10);
     private static readonly BrowserPanelText BrowserText = BrowserPanelText.From(CultureInfo.CurrentUICulture);
+    private static readonly string DisplayVersion = GetDisplayVersion();
     private readonly BrowserEngine _browserEngine = new();
     private readonly AppSettingsStore _settingsStore = new();
     private readonly AppSettings _settings;
@@ -68,7 +69,7 @@ internal sealed class MainForm : Form
         _classicWebSdrTuner = new ClassicWebSdrTuner(_browserEngine);
         _frequencySync = new RadioToWebSync(TuneWebSdrAsync);
         _webToRadioSync = new WebToRadioSync(WriteRadioAsync);
-        Text = $"WebSdrCatSync V{Application.ProductVersion} — Browser Compatibility Test";
+        Text = $"WebSdrCatSync V{DisplayVersion} — Browser Compatibility Test";
         AutoScaleMode = AutoScaleMode.Dpi;
         StartPosition = FormStartPosition.CenterScreen;
         MinimumSize = new Size(900, 600);
@@ -673,6 +674,13 @@ internal sealed class MainForm : Form
 
     private static Label Caption(string text) => new() { Text = text, AutoSize = true, Anchor = AnchorStyles.Left };
     private static Label ValueLabel(string text = "—") => new() { Text = text, AutoSize = true, Anchor = AnchorStyles.Left };
+
+    // Formats the assembly version without the build metadata appended by publish tooling.
+    private static string GetDisplayVersion()
+    {
+        var version = typeof(MainForm).Assembly.GetName().Version;
+        return version is null ? "0.0.0" : $"{version.Major}.{version.Minor}.{version.Build}";
+    }
 
     // Provides browser-panel strings from the Windows UI culture with English fallback.
     private sealed record BrowserPanelText(

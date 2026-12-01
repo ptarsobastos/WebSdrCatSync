@@ -6,6 +6,7 @@
 - Removed generated build output, temporary logs, and pre-Git source snapshots from the project tree.
 - Consolidated public documentation.
 - Disabled WebView2 DevTools in the distribution build because the development command was removed from the UI.
+- Shortened the window title to the semantic application version, without publish metadata.
 
 ## 0.3.0-preview.20 — 2026-12-01
 
