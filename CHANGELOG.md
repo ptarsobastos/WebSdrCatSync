@@ -1,12 +1,15 @@
 # Changelog — WebSdrCatSync
 
-## 0.3.0 — public-release preparation
+## 0.3.0 — 2026-12-01
 
 - Added the MIT license.
 - Removed generated build output, temporary logs, and pre-Git source snapshots from the project tree.
 - Consolidated public documentation.
 - Disabled WebView2 DevTools in the distribution build because the development command was removed from the UI.
 - Shortened the window title to the semantic application version, without publish metadata.
+- Added the application icon to the executable, installer, shortcuts, and Windows installed-app entry.
+- Generated the unsigned Inno Setup installer `WebSdrCatSync-0.3.0-Setup.exe`.
+- Manual validation: installation, installed-app registration, window title, shortcuts, and icon — PASS, as reported by the maintainer.
 
 ## 0.3.0-preview.20 — 2026-12-01
 

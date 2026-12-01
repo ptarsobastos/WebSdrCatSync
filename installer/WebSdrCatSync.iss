@@ -23,6 +23,7 @@ SolidCompression=yes
 WizardStyle=modern
 UninstallDisplayName={#MyAppName}
 UninstallDisplayIcon={app}\{#MyAppExeName}
+SetupIconFile=..\assets\WebSdrCatSync.ico
 ArchitecturesAllowed=x86 x64compatible
 
 [Languages]

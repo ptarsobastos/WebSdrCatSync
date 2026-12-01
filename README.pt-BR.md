@@ -8,7 +8,7 @@ English documentation: [README.md](README.md).
 
 ## Estado atual
 
-A `0.3.0-preview.20` foi validada manualmente pelo mantenedor com:
+A `0.3.0` foi validada manualmente pelo mantenedor com:
 
 - WebSDR Pardinho;
 - receptores WebSDR clássicos, incluindo Northern Utah WebSDR;

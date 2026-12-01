@@ -8,7 +8,7 @@ Portuguese documentation: [README.pt-BR.md](README.pt-BR.md).
 
 ## Current status
 
-`0.3.0-preview.20` was manually validated by the project maintainer with:
+`0.3.0` was manually validated by the project maintainer with:
 
 - Pardinho WebSDR;
 - classic WebSDR receivers including Northern Utah WebSDR;

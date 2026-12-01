@@ -7,7 +7,7 @@
 | Pardinho, classic WebSDR, FT-891/OmniRig, Sync, and Mute on TX | PASS — manual validation reported by the maintainer |
 | Display scaling at 100% and 125% | PASS — manual validation reported by the maintainer |
 | Code review, documentation, license, Git repository | In progress |
-| Installer and GitHub release `v0.3.0` | In progress |
+| Installer and GitHub release `v0.3.0` | Installer PASS; release publication in progress |
 
 ## Future work
 

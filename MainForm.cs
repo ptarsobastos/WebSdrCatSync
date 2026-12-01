@@ -69,6 +69,7 @@ internal sealed class MainForm : Form
         _classicWebSdrTuner = new ClassicWebSdrTuner(_browserEngine);
         _frequencySync = new RadioToWebSync(TuneWebSdrAsync);
         _webToRadioSync = new WebToRadioSync(WriteRadioAsync);
+        ApplyApplicationIcon();
         Text = $"WebSdrCatSync V{DisplayVersion} — Browser Compatibility Test";
         AutoScaleMode = AutoScaleMode.Dpi;
         StartPosition = FormStartPosition.CenterScreen;
@@ -680,6 +681,23 @@ internal sealed class MainForm : Form
     {
         var version = typeof(MainForm).Assembly.GetName().Version;
         return version is null ? "0.0.0" : $"{version.Major}.{version.Minor}.{version.Build}";
+    }
+
+    // Applies the executable icon to the form title bar and taskbar entry.
+    private void ApplyApplicationIcon()
+    {
+        try
+        {
+            var iconPath = Path.Combine(AppContext.BaseDirectory, "assets", "WebSdrCatSync.ico");
+            if (File.Exists(iconPath))
+            {
+                Icon = new System.Drawing.Icon(iconPath);
+            }
+        }
+        catch (ArgumentException)
+        {
+            // A missing or invalid optional icon must not prevent startup.
+        }
     }
 
     // Provides browser-panel strings from the Windows UI culture with English fallback.
