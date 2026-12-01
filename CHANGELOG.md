@@ -4,6 +4,7 @@
 
 - Removed the temporary "Browser Compatibility Test" wording from the application window title.
 - Build verification: PASS with one pre-existing `WindowsBase` assembly-version conflict warning.
+- Generated the unsigned Inno Setup installer `WebSdrCatSync-0.3.1-Setup.exe` and published it with the `win-x86` ZIP package.
 - Manual UI validation: pending.
 
 ## 0.3.0 — 2026-12-01
