@@ -1,0 +1,27 @@
+# Changelog — WebSdrCatSync
+
+## Unreleased — public-release preparation
+
+- Added the MIT license.
+- Removed generated build output, temporary logs, and pre-Git source snapshots from the project tree.
+- Consolidated public documentation.
+- Disabled WebView2 DevTools in the distribution build because the development command was removed from the UI.
+
+## 0.3.0-preview.20 — 2026-12-01
+
+- Browser panel language follows `CultureInfo.CurrentUICulture`: Portuguese for `pt-*`, English fallback for other cultures.
+- CAT terminology remains in English.
+- Navigation-arrow buttons use automatic sizing and DPI-aware padding.
+- Manual validation: PASS, as reported by the maintainer.
+
+## 0.3.0-preview.19 — 2026-11-29
+
+- Mute on TX remains enabled and retains its saved preference before the first TX/RX status read.
+
+## 0.3.0-preview.18 — 2026-11-29
+
+- Sync retains its saved state and remains enabled across ordinary web pages and incompatible receivers.
+
+## Historical note
+
+Development before the first Git commit used numbered preview builds from `0.2.0` through `0.3.0-preview.20`. The validated features above supersede older, incremental UI and diagnostic notes.
