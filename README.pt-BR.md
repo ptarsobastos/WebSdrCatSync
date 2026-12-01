@@ -19,6 +19,8 @@ A `0.3.0` foi validada manualmente pelo mantenedor com:
 
 A disponibilidade do K1RA depende do serviço público do receptor e não é obrigatória para o baseline atual.
 
+A versão `0.3.1` remove o texto temporário de compatibilidade de navegador do título da janela do aplicativo. A validação manual da interface desta atualização de manutenção está pendente.
+
 ## Recursos
 
 - Navegador HTTP/HTTPS incorporado, baseado no Microsoft Edge WebView2 Evergreen.

@@ -70,7 +70,7 @@ internal sealed class MainForm : Form
         _frequencySync = new RadioToWebSync(TuneWebSdrAsync);
         _webToRadioSync = new WebToRadioSync(WriteRadioAsync);
         ApplyApplicationIcon();
-        Text = $"WebSdrCatSync V{DisplayVersion} — Browser Compatibility Test";
+        Text = $"WebSdrCatSync V{DisplayVersion}";
         AutoScaleMode = AutoScaleMode.Dpi;
         StartPosition = FormStartPosition.CenterScreen;
         MinimumSize = new Size(900, 600);

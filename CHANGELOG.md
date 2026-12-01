@@ -1,5 +1,11 @@
 # Changelog — WebSdrCatSync
 
+## 0.3.1 — 2026-12-01
+
+- Removed the temporary "Browser Compatibility Test" wording from the application window title.
+- Build verification: PASS with one pre-existing `WindowsBase` assembly-version conflict warning.
+- Manual UI validation: pending.
+
 ## 0.3.0 — 2026-12-01
 
 - Added the MIT license.

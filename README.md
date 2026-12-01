@@ -19,6 +19,8 @@ Portuguese documentation: [README.pt-BR.md](README.pt-BR.md).
 
 K1RA availability depends on the public receiver service and is not required for the current baseline.
 
+Version `0.3.1` removes the temporary browser-compatibility wording from the application window title. Manual UI validation of this maintenance update is pending.
+
 ## Features
 
 - Embedded HTTP/HTTPS browser powered by Microsoft Edge WebView2 Evergreen.

@@ -1,5 +1,5 @@
 #define MyAppName "WebSdrCatSync"
-#define MyAppVersion "0.3.0"
+#define MyAppVersion "0.3.1"
 #define MyAppPublisher "Paulo Tarso Bastos"
 #define MyAppURL "https://github.com/ptarsobastos/WebSdrCatSync"
 #define MyAppExeName "WebSdrCatSync.exe"
