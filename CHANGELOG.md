@@ -1,5 +1,11 @@
 # Changelog — WebSdrCatSync
 
+## Unreleased
+
+- Added a top-level `Release/` folder and prominent download links so the Inno
+  Setup installer is discoverable from the repository home page. Generated
+  installer binaries remain GitHub Release assets and are not committed.
+
 ## 0.3.1 — 2026-12-01
 
 - Removed the temporary "Browser Compatibility Test" wording from the application window title.

@@ -8,6 +8,7 @@
 | Display scaling at 100% and 125% | PASS — manual validation reported by the maintainer |
 | Code review, documentation, license, Git repository | In progress |
 | GitHub release `v0.3.1` | Published with the unsigned Inno Setup installer and self-contained `win-x86` ZIP package; manual UI validation pending |
+| Release discoverability | PASS — top-level `Release/` folder links to the current GitHub Release without tracking generated binaries |
 
 ## Future work
 

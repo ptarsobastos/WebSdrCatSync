@@ -6,6 +6,16 @@ The application preserves the receiver's native web interface. Tuning, mode sele
 
 Portuguese documentation: [README.pt-BR.md](README.pt-BR.md).
 
+## Download and install
+
+The current installer and portable package are available from the
+[Release](Release/README.md) folder and the
+[GitHub Releases page](https://github.com/ptarsobastos/WebSdrCatSync/releases).
+
+For a normal Windows installation, download
+[WebSdrCatSync-0.3.1-Setup.exe](https://github.com/ptarsobastos/WebSdrCatSync/releases/download/v0.3.1/WebSdrCatSync-0.3.1-Setup.exe).
+The Inno Setup installer is unsigned; Windows may display a SmartScreen warning.
+
 ## Current status
 
 `0.3.0` was manually validated by the project maintainer with:

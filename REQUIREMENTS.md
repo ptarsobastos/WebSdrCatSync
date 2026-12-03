@@ -40,3 +40,10 @@ Este documento descreve o comportamento aceito do aplicativo. O README é a refe
 - Páginas remotas são não confiáveis e nunca recebem objetos COM, acesso a arquivos ou comandos nativos.
 - Scripts são definidos pela aplicação e vinculados ao documento/navegação ativos.
 - Falhas de navegador, página ou CAT não devem encerrar a aplicação nem provocar transmissão.
+
+## Distribuição
+
+- O instalador Inno Setup e o pacote `win-x86` autocontido são publicados como
+  assets de GitHub Releases, nunca como artefatos gerados versionados no repositório.
+- A pasta `Release/` deve apontar de forma visível para a versão publicada e
+  para as instruções de instalação.
