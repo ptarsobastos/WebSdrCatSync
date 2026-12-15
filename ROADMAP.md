@@ -9,6 +9,7 @@
 | Code review, documentation, license, Git repository | In progress |
 | GitHub release `v0.3.1` | Published with the unsigned Inno Setup installer and self-contained `win-x86` ZIP package; manual UI validation pending |
 | Release discoverability | PASS — top-level `Release/` folder links to the current GitHub Release without tracking generated binaries |
+| Favorite editor | Build verification PASS; manual validation pending |
 
 ## Future work
 

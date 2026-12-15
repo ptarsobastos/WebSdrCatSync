@@ -41,6 +41,7 @@ Version `0.3.1` removes the temporary browser-compatibility wording from the app
 - Supported initial modes: LSB, USB, AM, CW, and FM.
 - Optional **Mute on TX** that mutes only embedded-browser audio after OmniRig confirms TX.
 - Persistent local preferences: favorites, last address, zoom, Rig selection, Sync, Mute on TX, and window geometry.
+- Favorite editor: add HTTP/HTTPS addresses, remove entries, and reorder the menu. No fixed favorite is inserted.
 - Browser panel localization from `CultureInfo.CurrentUICulture`: Portuguese for `pt-*`, English fallback for other cultures. CAT terminology remains in English.
 
 ## Safety boundaries

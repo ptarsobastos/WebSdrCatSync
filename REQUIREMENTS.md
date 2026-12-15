@@ -32,6 +32,7 @@ Este documento descreve o comportamento aceito do aplicativo. O README é a refe
 
 - **Mute on TX** é opcional, permanece disponível e só silencia o áudio incorporado após leitura TX confirmada pelo OmniRig.
 - Persistir em `%LOCALAPPDATA%\WebSdrCatSync\settings.json`: favoritos, último endereço, zoom, Rig selecionado, Sync, Mute on TX e geometria da janela.
+- Permitir incluir, remover e reordenar favoritos HTTP/HTTPS pelo painel **Controle Web SDR**, sem inserir um favorito fixo.
 - Não persistir credenciais, cookies, parâmetros de porta serial, modelo de rádio ou configuração OmniRig.
 - Localizar o painel central pela `CultureInfo.CurrentUICulture`: português em `pt-*`; inglês para os demais idiomas. Termos CAT permanecem em inglês.
 

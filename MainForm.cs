@@ -80,7 +80,7 @@ internal sealed class MainForm : Form
         _rig2Button.Checked = _settings.UseRig2;
         _rig1Button.Checked = !_settings.UseRig2;
         _muteOnTxButton.Checked = _settings.MuteOnTx;
-        AddDefaultAndSavedFavorites();
+        LoadSavedFavorites();
         _syncButton.Checked = _settings.SyncEnabled;
         KeyPreview = true;
         Controls.Add(_browserEngine.Browser);
@@ -575,26 +575,37 @@ internal sealed class MainForm : Form
         }
     }
 
-    // Displays session-only favorites and allows the active page to be added.
+    // Displays saved favorites and opens the editor without exposing browser internals to the page.
     private void ShowFavoritesMenu()
     {
         _favoritesMenu.Items.Clear(); var currentAddress = _browserEngine.Browser.Source?.ToString();
-        _favoritesMenu.Items.Add(new ToolStripMenuItem(BrowserText.AddCurrentPage, null, (_, _) => AddFavorite(currentAddress)) { Enabled = !string.IsNullOrWhiteSpace(currentAddress) }); _favoritesMenu.Items.Add(new ToolStripSeparator());
+        _favoritesMenu.Items.Add(new ToolStripMenuItem(BrowserText.AddCurrentPage, null, (_, _) => AddFavorite(currentAddress)) { Enabled = !string.IsNullOrWhiteSpace(currentAddress) });
+        _favoritesMenu.Items.Add(new ToolStripMenuItem(BrowserText.EditFavorites, null, (_, _) => EditFavorites()));
+        _favoritesMenu.Items.Add(new ToolStripSeparator());
         foreach (var address in _sessionFavorites) _favoritesMenu.Items.Add(new ToolStripMenuItem(address, null, (_, _) => Navigate(address)));
         _favoritesMenu.Show(_favoritesButton, new Point(0, _favoritesButton.Height));
     }
 
-    // Adds the active HTTP or HTTPS page to the session favorites list.
+    // Adds the active HTTP or HTTPS page to the saved favorites list.
     private void AddFavorite(string? address)
     {
         if (string.IsNullOrWhiteSpace(address) || _sessionFavorites.Contains(address)) return;
         _sessionFavorites.Add(address); _statusLabel.Text = BrowserText.FavoriteAdded;
     }
 
-    // Adds the built-in receiver and the saved user entries without duplicates.
-    private void AddDefaultAndSavedFavorites()
+    // Applies additions, removals, and ordering only after the user confirms the editor.
+    private void EditFavorites()
     {
-        _sessionFavorites.Add(DefaultAddress);
+        using var editor = new FavoriteEditorForm(_sessionFavorites, BrowserText);
+        if (editor.ShowDialog(this) != DialogResult.OK) return;
+        _sessionFavorites.Clear();
+        _sessionFavorites.AddRange(editor.Favorites);
+        _statusLabel.Text = BrowserText.FavoritesUpdated;
+    }
+
+    // Loads saved user entries without inserting a fixed favorite.
+    private void LoadSavedFavorites()
+    {
         foreach (var address in _settings.Favorites)
         {
             if (Uri.TryCreate(address, UriKind.Absolute, out var uri) &&
@@ -701,7 +712,7 @@ internal sealed class MainForm : Form
     }
 
     // Provides browser-panel strings from the Windows UI culture with English fallback.
-    private sealed record BrowserPanelText(
+    internal sealed record BrowserPanelText(
         string GroupTitle,
         string LoadSdr,
         string Reload,
@@ -717,7 +728,17 @@ internal sealed class MainForm : Form
         string PageLoadFailed,
         string NavigationFailedFormat,
         string AddCurrentPage,
-        string FavoriteAdded)
+        string FavoriteAdded,
+        string EditFavorites,
+        string FavoritesUpdated,
+        string FavoriteEditorTitle,
+        string FavoriteAddress,
+        string AddFavorite,
+        string RemoveFavorite,
+        string MoveFavoriteUp,
+        string MoveFavoriteDown,
+        string Confirm,
+        string Cancel)
     {
         // Selects Portuguese only for Portuguese Windows UI cultures.
         public static BrowserPanelText From(CultureInfo culture) =>
@@ -726,11 +747,15 @@ internal sealed class MainForm : Form
                     "Controle Web SDR", "Carregar SDR", "Atualizar", "Favoritos", "Tela cheia",
                     "Inicializando WebView2...", "Falha ao inicializar o WebView2", "Use um endereço HTTP ou HTTPS válido.",
                     "Carregando SDR...", "Carregando...", "SDR carregado", "Pronto", "Falha ao carregar a página.",
-                    "Falha na navegação: {0}", "Adicionar página atual", "Favorito adicionado nesta sessão.")
+                    "Falha na navegação: {0}", "Adicionar página atual", "Favorito adicionado.",
+                    "Editar favoritos...", "Favoritos atualizados.", "Editar favoritos", "Endereço HTTP/HTTPS:",
+                    "Adicionar", "Remover", "Subir", "Descer", "OK", "Cancelar")
                 : new BrowserPanelText(
                     "Web SDR Control", "Load SDR", "Refresh", "Favorites", "Full screen",
                     "Initializing WebView2...", "Failed to initialize WebView2", "Use a valid HTTP or HTTPS address.",
                     "Loading SDR...", "Loading...", "SDR loaded", "Ready", "Failed to load the page.",
-                    "Navigation failed: {0}", "Add current page", "Favorite added in this session.");
+                    "Navigation failed: {0}", "Add current page", "Favorite added.",
+                    "Edit favorites...", "Favorites updated.", "Edit favorites", "HTTP/HTTPS address:",
+                    "Add", "Remove", "Move up", "Move down", "OK", "Cancel");
     }
 }

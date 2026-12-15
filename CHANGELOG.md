@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Added a Favorites editor in the Web SDR Control panel, with add, remove, and move-up/move-down actions. Favorites no longer receive a fixed default entry.
+- Build verification: PASS with `dotnet build WebSdrCatSync.csproj --configuration Release -p:Platform=x86`; artifact: `bin/x86/Release/net10.0-windows/WebSdrCatSync.dll`. One pre-existing `WindowsBase` assembly-version conflict warning remains. Manual UI validation: pending.
+- Packaging verification: PASS with `dotnet publish WebSdrCatSync.csproj --configuration Release --runtime win-x86 --self-contained true -p:Platform=x86 --output artifacts\\publish\\win-x86` and `ISCC.exe installer\\WebSdrCatSync.iss`; installer: `artifacts/installer/WebSdrCatSync-0.3.1-Setup.exe`. Manual installation validation: pending.
 - Added a top-level `Release/` folder and prominent download links so the Inno
   Setup installer is discoverable from the repository home page. Generated
   installer binaries remain GitHub Release assets and are not committed.

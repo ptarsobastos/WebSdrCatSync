@@ -31,6 +31,7 @@ A versão `0.3.1` remove o texto temporário de compatibilidade de navegador do 
 - Modos inicialmente suportados: LSB, USB, AM, CW e FM.
 - **Mute on TX** opcional, que silencia somente o áudio do navegador após o OmniRig confirmar TX.
 - Preferências locais persistentes: favoritos, último endereço, zoom, Rig, Sync, Mute on TX e geometria da janela.
+- Editor de favoritos: incluir endereços HTTP/HTTPS, remover itens e reordenar o menu. Nenhum favorito fixo é incluído.
 - Painel central localizado por `CultureInfo.CurrentUICulture`: português em `pt-*` e inglês nos demais idiomas. A terminologia CAT permanece em inglês.
 
 ## Limites de segurança
