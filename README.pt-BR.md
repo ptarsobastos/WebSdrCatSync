@@ -19,7 +19,7 @@ A `0.3.0` foi validada manualmente pelo mantenedor com:
 
 A disponibilidade do K1RA depende do serviço público do receptor e não é obrigatória para o baseline atual.
 
-A versão `0.3.1` remove o texto temporário de compatibilidade de navegador do título da janela do aplicativo. A validação manual da interface desta atualização de manutenção está pendente.
+A versão `0.3.2` impede que estados transitórios do WebSDR durante a inicialização do Sync alterem o rádio. A validação manual da interface desta atualização de manutenção está pendente.
 
 ## Recursos
 
@@ -57,6 +57,8 @@ O alvo atual de distribuição é `win-x86` autocontido, compatível com o regis
 3. Aguarde o estado do rádio ficar **On-line**.
 4. Habilite **Sync** para sincronizar mudanças suportadas de frequência e modo nos dois sentidos.
 5. Habilite **Mute on TX** se desejar evitar microfonia no alto-falante durante a transmissão.
+
+Ao iniciar o Sync, a frequência e o modo atuais do rádio definem o estado inicial do WebSDR. Mudanças detectadas no WebSDR enquanto a página ainda se estabiliza não são escritas de volta no rádio.
 
 Com Sync desmarcado, rádio e WebSDR permanecem independentes, enquanto as leituras CAT continuam sendo atualizadas.
 

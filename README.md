@@ -13,7 +13,7 @@ The current installer and portable package are available from the
 [GitHub Releases page](https://github.com/ptarsobastos/WebSdrCatSync/releases).
 
 For a normal Windows installation, download
-[WebSdrCatSync-0.3.1-Setup.exe](https://github.com/ptarsobastos/WebSdrCatSync/releases/download/v0.3.1/WebSdrCatSync-0.3.1-Setup.exe).
+[WebSdrCatSync-0.3.2-Setup.exe](https://github.com/ptarsobastos/WebSdrCatSync/releases/download/v0.3.2/WebSdrCatSync-0.3.2-Setup.exe).
 The Inno Setup installer is unsigned; Windows may display a SmartScreen warning.
 
 
@@ -54,6 +54,8 @@ The current distribution target is self-contained `win-x86`, matching the OmniRi
 3. Wait for the radio status to show **On-line**.
 4. Enable **Sync** to synchronize supported frequency and mode changes in both directions.
 5. Optionally enable **Mute on TX** to prevent loudspeaker feedback while transmitting.
+
+When Sync starts, the radio's current frequency and mode establish the initial WebSDR state. WebSDR changes detected while its page is still settling do not write back to the radio.
 
 With Sync cleared, both sides remain independent while CAT readings continue to update.
 

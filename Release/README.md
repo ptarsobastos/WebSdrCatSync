@@ -6,11 +6,11 @@ GitHub Release assets rather than committed to the source repository.
 
 ## Current release
 
-[Download WebSdrCatSync 0.3.1](https://github.com/ptarsobastos/WebSdrCatSync/releases/tag/v0.3.1)
+[Download WebSdrCatSync 0.3.2](https://github.com/ptarsobastos/WebSdrCatSync/releases/tag/v0.3.2)
 
 For a normal Windows installation, download and run:
 
-- [WebSdrCatSync-0.3.1-Setup.exe](https://github.com/ptarsobastos/WebSdrCatSync/releases/download/v0.3.1/WebSdrCatSync-0.3.1-Setup.exe)
+- [WebSdrCatSync-0.3.2-Setup.exe](https://github.com/ptarsobastos/WebSdrCatSync/releases/download/v0.3.2/WebSdrCatSync-0.3.2-Setup.exe)
 
 The release page also provides a self-contained `win-x86` ZIP package for
 portable or manual deployment.

@@ -60,6 +60,8 @@ internal sealed class MainForm : Form
     private bool? _latestIsTransmitting;
     private bool _mutedByTx;
     private bool _syncSessionActive;
+    private bool _syncInitializationPending;
+    private int _syncSessionVersion;
 
     public MainForm()
     {
@@ -288,7 +290,7 @@ internal sealed class MainForm : Form
         var text = state.ToDisplayText();
         _monitorStatusValue.Text = string.IsNullOrEmpty(text) ? string.Empty : $"· {text}";
         UpdateSyncAvailability();
-        if (_syncButton.Checked && _syncSessionActive && _latestIsTransmitting != true && TryGetWebState(state, out var webState) &&
+        if (_syncButton.Checked && _syncSessionActive && !_syncInitializationPending && _latestIsTransmitting != true && TryGetWebState(state, out var webState) &&
             !_frequencySync.IsExpectedState(webState))
         {
             _ = FollowWebAsync(webState);
@@ -354,22 +356,54 @@ internal sealed class MainForm : Form
         }
 
         _syncSessionActive = true;
+        _syncInitializationPending = true;
+        var sessionVersion = ++_syncSessionVersion;
         _frequencySync.Start();
-        _webToRadioSync.Start(TryGetWebState(_webSdrMonitor.CurrentState, out var webState)
-            ? webState
-            : new RadioSyncState(frequencyHz, _latestPardinhoMode ?? "LSB"));
         SetSyncStatus("Sync: rádio → Pardinho");
-        _ = FollowRadioAsync(frequencyHz, _latestPardinhoMode);
+        _ = CompleteSyncInitializationAsync(sessionVersion);
     }
 
     // Pauses synchronization without changing the persisted Sync preference.
     private void StopSyncSession()
     {
         _syncSessionActive = false;
+        _syncInitializationPending = false;
+        _syncSessionVersion++;
         _frequencySync.Stop();
         _webToRadioSync.Stop();
         SetSyncStatus(string.Empty);
     }
+
+    // Lets the radio establish the initial page state before page changes may write back through CAT.
+    private async Task CompleteSyncInitializationAsync(int sessionVersion)
+    {
+        while (IsCurrentSyncSession(sessionVersion) && _latestRxFrequencyHz is int frequencyHz)
+        {
+            var radioState = new RadioSyncState(frequencyHz, _latestPardinhoMode ?? "LSB");
+            await FollowRadioAsync(radioState.FrequencyHz, radioState.Mode);
+
+            if (!IsCurrentSyncSession(sessionVersion))
+            {
+                return;
+            }
+
+            if (_latestRxFrequencyHz != radioState.FrequencyHz || _latestPardinhoMode != radioState.Mode)
+            {
+                continue;
+            }
+
+            if (TryGetWebState(_webSdrMonitor.CurrentState, out var webState))
+            {
+                _webToRadioSync.Start(webState);
+                _syncInitializationPending = false;
+            }
+
+            return;
+        }
+    }
+
+    private bool IsCurrentSyncSession(int sessionVersion) =>
+        !_closing && _syncButton.Checked && _syncSessionActive && sessionVersion == _syncSessionVersion;
 
     // Applies the latest radio value without blocking the browser or the CAT polling loop.
     private async Task FollowRadioAsync(int frequencyHz, string? mode)

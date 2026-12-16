@@ -1,7 +1,9 @@
 # Changelog — WebSdrCatSync
 
-## Unreleased
+## 0.3.2 — 2026-12-16
 
+- Sync now establishes the initial WebSDR state from the radio and ignores transient WebSDR updates until that initialization completes, preventing an opening page from retuning the radio.
+- Build verification: PASS with `dotnet build WebSdrCatSync.csproj --configuration Release -p:Platform=x86`; artifact: `bin/x86/Release/net10.0-windows/WebSdrCatSync.dll`. One pre-existing `WindowsBase` assembly-version conflict warning remains. Packaging verification: PASS with `dotnet publish WebSdrCatSync.csproj --configuration Release --runtime win-x86 --self-contained true -p:Platform=x86 --output artifacts\\publish\\win-x86` and `ISCC.exe installer\\WebSdrCatSync.iss`; installer: `artifacts/installer/WebSdrCatSync-0.3.2-Setup.exe`. Manual validation: pending; verify that enabling Sync or starting with saved Sync enabled never writes the initial WebSDR state to the radio.
 - Added a Favorites editor in the Web SDR Control panel, with add, remove, and move-up/move-down actions. Favorites no longer receive a fixed default entry.
 - Build verification: PASS with `dotnet build WebSdrCatSync.csproj --configuration Release -p:Platform=x86`; artifact: `bin/x86/Release/net10.0-windows/WebSdrCatSync.dll`. One pre-existing `WindowsBase` assembly-version conflict warning remains. Manual UI validation: pending.
 - Packaging verification: PASS with `dotnet publish WebSdrCatSync.csproj --configuration Release --runtime win-x86 --self-contained true -p:Platform=x86 --output artifacts\\publish\\win-x86` and `ISCC.exe installer\\WebSdrCatSync.iss`; installer: `artifacts/installer/WebSdrCatSync-0.3.1-Setup.exe`. Manual installation validation: pending.

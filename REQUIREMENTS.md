@@ -23,6 +23,7 @@ Este documento descreve o comportamento aceito do aplicativo. O README é a refe
 ## Sincronismo
 
 - Com **Sync** marcado, sincronizar frequência e modo entre rádio e WebSDR quando ambos os lados expuserem dados compatíveis.
+- Ao iniciar uma sessão Sync, aplicar primeiro o estado atual do rádio ao WebSDR e ignorar as mudanças transitórias do WebSDR até essa operação terminar; elas não podem alterar o rádio.
 - Comparar o estado confirmado antes de escrever e suprimir eco/loop da própria alteração.
 - Coalescer mudanças rápidas para preservar apenas o estado efetivo mais recente.
 - Com Sync desmarcado, manter leitura CAT e navegação WebSDR, mas sem alterar o outro lado.
