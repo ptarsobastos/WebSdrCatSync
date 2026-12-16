@@ -16,20 +16,7 @@ For a normal Windows installation, download
 [WebSdrCatSync-0.3.1-Setup.exe](https://github.com/ptarsobastos/WebSdrCatSync/releases/download/v0.3.1/WebSdrCatSync-0.3.1-Setup.exe).
 The Inno Setup installer is unsigned; Windows may display a SmartScreen warning.
 
-## Current status
 
-`0.3.0` was manually validated by the project maintainer with:
-
-- Pardinho WebSDR;
-- classic WebSDR receivers including Northern Utah WebSDR;
-- Yaesu FT-891 through OmniRig;
-- bidirectional frequency and mode synchronization for LSB, USB, AM, CW, and FM;
-- optional browser-audio mute while the radio is transmitting;
-- Windows display scaling at 100% and 125%.
-
-K1RA availability depends on the public receiver service and is not required for the current baseline.
-
-Version `0.3.1` removes the temporary browser-compatibility wording from the application window title. Manual UI validation of this maintenance update is pending.
 
 ## Features
 
